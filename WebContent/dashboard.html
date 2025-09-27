@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Survey Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h2>📊 Survey Dashboard</h2>
+
+    <div class="card">
+      <h3>📝 Survey Titles</h3>
+      <ul id="surveyList" class="list"></ul>
+    </div>
+
+    <div class="card">
+      <h3>⭐ Customer Ratings</h3>
+      <canvas id="ratingChart" width="400" height="200"></canvas>
+    </div>
+
+    <div class="card">
+      <h3>💬 Customer Comments</h3>
+      <ul id="commentsList" class="list"></ul>
+    </div>
+  </div>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

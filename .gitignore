@@ -1,0 +1,11 @@
+# Compiled class files
+**/WEB-INF/classes/
+
+# Maven/Gradle/IDE generated folders (if applicable)
+target/
+build/
+.idea/
+.vscode/
+
+# Dependency libraries (JARs)
+**/WEB-INF/lib/

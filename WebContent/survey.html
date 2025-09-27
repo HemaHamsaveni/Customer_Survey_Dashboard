@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Customer Survey</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Customer Satisfaction Survey</h2>
+    <form action="SubmitResponseServlet" method="post" id="surveyForm"></form>
+  </div>
+
+  <script>
+    fetch("SurveyServlet")
+      .then(res => res.json())
+      .then(data => {
+        const form = document.getElementById("surveyForm");
+        data.forEach(q => {
+          let div = document.createElement("div");
+          div.className = "question";
+          div.innerHTML = `<p><strong>${q.question_text}</strong></p>`;
+
+          if (q.question_type === "Rating") {
+            div.innerHTML += `
+              <label><input type="radio" name="rating_${q.question_id}" value="Highly Satisfied"> 😊 Highly Satisfied</label><br>
+              <label><input type="radio" name="rating_${q.question_id}" value="Satisfied"> 🙂 Satisfied</label><br>
+              <label><input type="radio" name="rating_${q.question_id}" value="Neutral"> 😐 Neutral</label><br>
+              <label><input type="radio" name="rating_${q.question_id}" value="Dissatisfied"> 🙁 Dissatisfied</label><br>
+            `;
+          } else if (q.question_type === "MCQ") {
+            div.innerHTML += `
+              <select name="mcq_${q.question_id}" class="dropdown">
+                <option value="">-- Select an option --</option>
+                <option value="Yes">✅ Yes</option>
+                <option value="No">❌ No</option>
+              </select>
+            `;
+          } else if (q.question_type === "Text") {
+            div.innerHTML += `<textarea name="text_${q.question_id}" placeholder="✍️ Your comments"></textarea>`;
+          }
+
+          form.appendChild(div);
+        });
+
+        form.innerHTML += `<button type="submit" class="btn">Submit</button>`;
+      });
+  </script>
+</body>
+</html>
